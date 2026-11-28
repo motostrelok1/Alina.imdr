@@ -106,3 +106,16 @@ document.addEventListener("DOMContentLoaded", function () {
     });
   });
 });
+
+/* Keep anchor offsets in sync with the actual fixed header, including font loading. */
+document.addEventListener("DOMContentLoaded", function () {
+  var header = document.getElementById("hdr");
+  if (!header) return;
+  function syncHeader() {
+    document.documentElement.style.setProperty("--site-header-height", Math.ceil(header.getBoundingClientRect().height) + "px");
+  }
+  syncHeader();
+  if (typeof ResizeObserver !== "undefined") new ResizeObserver(syncHeader).observe(header);
+  window.addEventListener("resize", syncHeader, { passive: true });
+  if (document.fonts) document.fonts.ready.then(syncHeader);
+});

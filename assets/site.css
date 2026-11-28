@@ -152,3 +152,81 @@ section[id] { scroll-margin-top: 76px; }
   #approach .approach-credo { padding: 10px 16px; }
   #approach .section-h { margin-top: 4px; }
 }
+
+/* Viewport sections: header-aware desktop, natural reading flow on mobile. */
+:root { --site-header-height: 88px; --screen-height: 100vh; }
+@supports (height: 100dvh) { :root { --screen-height: 100dvh; } }
+section[id] { scroll-margin-top: var(--site-header-height); }
+#session-rules { scroll-margin-top: var(--site-header-height); }
+#hdr .nav { gap: 16px; }
+#hdr .nav > button { display: none; }
+@media (min-width: 1440px) {
+  #hdr .nav ul { display: flex; flex-wrap: nowrap; gap: clamp(12px,1.5vw,28px); }
+  #hdr .brand { font-size: clamp(1.8rem,2.6vw,3.2rem); }
+  #hdr.menu-open .nav ul { position: static; flex-direction: row; padding: 0; background: none; box-shadow: none; }
+  main#top > :is(#about,#education,#approach,#principles,#consult,#contacts) {
+    box-sizing: border-box; height: calc(var(--screen-height) - var(--site-header-height));
+    min-height: 0; display: flex; justify-content: flex-start; overflow: auto;
+  }
+  main#top > :is(#about,#education,#approach,#principles,#consult,#contacts) > .wrap {
+    box-sizing: border-box; flex: 0 0 auto; width: 100%; max-width: 1320px;
+    margin-block: auto; padding: clamp(16px,3vh,40px) 30px;
+  }
+  #approach .approach-layout { margin-top: 12px; gap: 32px; }
+  #approach .approach-photo img { max-height: clamp(140px,27vh,340px); }
+  #approach .approach-copy .rich-text { font-size: .96rem; line-height: 1.45; }
+  #approach .expectations-grid { grid-template-columns: repeat(3,minmax(0,1fr)); gap: 10px; }
+  #approach .expectation { padding: 12px 16px; }
+  #approach .expectation .rich-text p { font-size: .9rem; line-height: 1.4; }
+  #approach .expectations-title, #approach .approach-credo { margin-top: 12px; }
+  #approach .approach-credo { padding: 12px 20px; }
+  #consult .consult-layout { margin-top: 16px; }
+  #consult .consult-photo img { max-height: 48vh; object-fit: contain; }
+  #contacts .contacts-card { padding: clamp(24px,4vh,64px) 32px; }
+  #contacts .contacts-form form > * + * { margin-top: 12px; }
+  #principles .sun-stage { --u: min(1px, calc(100cqw / 1060), calc((var(--screen-height) - var(--site-header-height) - 180px) / 1345)); }
+  #principles .sun-scale { margin-top: 8px; }
+  #principles .prin-not { margin-top: 12px; }
+}
+/* Wide, short screens: preserve all request text instead of shrinking the radial diagram. */
+@media (min-width: 1440px) and (max-height: 1100px) {
+  #principles .sun-stage { width: 100%; height: auto; }
+  #principles .sun-lines, #principles .sun-core { display: none; }
+  #principles .sun-rays { position: static; display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 12px; }
+  #principles .sun-ray { position: static; transform: none; translate: none; width: auto; height: auto; min-width: 0; aspect-ratio: auto; border-radius: 24px; padding: 14px 20px; margin: 0; }
+  #principles .sun-ray-body { position: static; transform: none; width: 100%; max-width: none; }
+  #principles .sun-ray h3 { font-size: 1.1rem; line-height: 1.2; }
+  #principles .sun-ray .idx { font-size: .8rem; }
+  #principles .sun-ray ul { display: block; }
+  #principles .sun-ray li { font-size: .9rem; line-height: 1.35; }
+}
+@media (max-width: 1439px) {
+  #hdr .nav > button { display: flex; flex: none; }
+  #hdr .nav ul { display: none; }
+  #hdr.menu-open .nav ul { display: flex; max-height: calc(var(--screen-height) - var(--site-header-height)); overflow-y: auto; }
+  main#top > :is(#about,#education,#approach,#principles,#consult,#contacts) {
+    height: auto; min-height: calc(var(--screen-height) - var(--site-header-height)); overflow: visible;
+  }
+}
+@media (max-width: 760px) {
+  #hdr .nav { padding: 12px 16px; }
+  #hdr .brand { font-size: clamp(1.25rem,5.8vw,1.8rem); white-space: normal; }
+  main#top > :is(#about,#education,#approach,#principles,#consult,#contacts) { min-height: 0; }
+  main#top > section[id] > .wrap { width: 100%; padding: 32px 18px; }
+  #consult .consult-layout.with-photo, #contacts .contacts-grid { grid-template-columns: minmax(0,1fr); }
+  #approach .approach-photo { display: block; margin-top: 20px; }
+  #approach .expectations-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  #approach .expectation .rich-text p { font-size: .95rem; line-height: 1.5; }
+  #approach .approach-copy .rich-text, #about .rich-text { font-size: 1rem !important; }
+  #principles .sun-rays { grid-template-columns: minmax(0,1fr); }
+  #contacts .contacts-card { padding: 24px 16px; }
+  #contacts .msgs { gap: 10px; }
+  #contacts .msgs .btn { max-width: 100%; white-space: normal; }
+  #education .edu-row { gap: 10px; }
+  #education .edu-row .t { min-width: 0; overflow-wrap: anywhere; }
+  #hdr .nav a, main#top .rich-text { overflow-wrap: anywhere; }
+}
+@media (max-width: 480px) {
+  #approach .expectations-grid { grid-template-columns: minmax(0,1fr); }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
