@@ -40,3 +40,30 @@ section[id] { scroll-margin-top: 76px; }
 .approach-credo { margin-top: 22px; padding: clamp(16px, 2.5vw, 28px); }
 .approach-photo img { max-height: 420px; object-fit: cover; width: 100%; }
 .sun-scale { margin-top: 20px; }
+
+/* --- compact About so it fits one screen --- */
+#about .about-grid { gap: 36px; }
+#about .arch { width: min(300px, 72vw); }
+#about .rich-text { font-size: 1rem !important; }
+#about .rich-text p + p { margin-top: .5em; }
+#about .rich-text[style] { margin-top: 12px !important; }
+#about .about-bio { font-size: .98rem; margin-top: .6em; }
+#about .about-links { margin-top: 18px; }
+#about .section-text-link { margin-top: 10px; }
+#about .kicker { margin-bottom: 0; }
+
+/* --- compact About on narrow/stacked layout --- */
+@media (max-width: 960px) {
+  #about .about-grid { gap: 20px; }
+  #about .arch { width: min(190px, 56vw); }
+  #about .rich-text { font-size: .95rem !important; }
+  #about .rich-text p + p { margin-top: .4em; }
+  #about .about-bio { font-size: .9rem; }
+  #about .about-links { margin-top: 12px; }
+  #about .chips { margin-top: 10px; }
+  #about .section-text-link { margin-top: 8px; }
+}
+@media (max-width: 960px) {
+  #about .wrap { padding-top: 26px; padding-bottom: 26px; }
+  #about .arch { width: min(170px, 52vw); }
+}
