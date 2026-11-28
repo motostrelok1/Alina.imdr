@@ -94,3 +94,15 @@ document.addEventListener("DOMContentLoaded", function () {
     }, { passive: true });
   }
 });
+
+// --- principles: accordion on narrow screens ---
+document.addEventListener("DOMContentLoaded", function () {
+  document.querySelectorAll("#principles .sun-ray").forEach(function (ray) {
+    ray.addEventListener("click", function () {
+      if (window.innerWidth > 960) return;
+      var wasOpen = ray.classList.contains("open");
+      document.querySelectorAll("#principles .sun-ray.open").forEach(function (r) { r.classList.remove("open"); });
+      if (!wasOpen) ray.classList.add("open");
+    });
+  });
+});
