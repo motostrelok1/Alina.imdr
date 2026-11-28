@@ -1,18 +1,5 @@
 // Static-site interactions (replaces the original Next.js runtime)
 document.addEventListener("DOMContentLoaded", function () {
-  // --- cookie banner ---
-  var banner = document.querySelector(".cookie-banner");
-  if (banner) {
-    try {
-      if (localStorage.getItem("cookie-ok") === "1") banner.style.display = "none";
-    } catch (e) {}
-    var btn = banner.querySelector(".cookie-banner-btn");
-    if (btn) btn.addEventListener("click", function () {
-      banner.style.display = "none";
-      try { localStorage.setItem("cookie-ok", "1"); } catch (e) {}
-    });
-  }
-
   // --- mobile menu ---
   var menuBtn = document.querySelector('header button[aria-label="Открыть меню"]');
   var header = document.getElementById("hdr");
