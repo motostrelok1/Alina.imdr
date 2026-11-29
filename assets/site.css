@@ -230,3 +230,19 @@ section[id] { scroll-margin-top: var(--site-header-height); }
   #approach .expectations-grid { grid-template-columns: minmax(0,1fr); }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+/* --- hero redesign: role cards top, CTA bar, stat cards bottom --- */
+.hero-roles { display: flex; flex-wrap: wrap; gap: 12px; width: 100%; }
+.role-card { border: 1.5px solid var(--terra); border-radius: 999px; background: var(--card); background-image: var(--paper); background-blend-mode: multiply; color: var(--ink); font-family: var(--serif); font-size: clamp(.95rem, 1.4vw, 1.2rem); padding: 10px 18px; white-space: nowrap; }
+.role-wide { flex: 1 1 auto; text-align: center; }
+.cta-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 22px; border: 1.5px solid var(--terra); border-radius: 18px; background: var(--card); background-image: var(--paper); background-blend-mode: multiply; padding: 14px 20px; }
+.hero-stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; width: 100%; max-width: none; margin: 0; padding: 0; list-style: none; }
+.hero-stats .badge { border: 1.5px solid var(--terra); border-radius: 16px; background: var(--card); background-image: var(--paper); background-blend-mode: multiply; padding: 10px 14px; }
+@media (max-width: 960px) {
+  .hero-roles { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .role-card { white-space: normal; text-align: center; font-size: .92rem; padding: 8px 10px; }
+  .cta-bar { flex-direction: column; gap: 10px; text-align: center; width: 100%; }
+  .hero-stats { grid-template-columns: 1fr 1fr; gap: 10px; }
+}
+.role-card { font-size: clamp(.88rem, 1.15vw, 1.05rem); }
+.hero-roles { gap: 10px; }
