@@ -246,3 +246,11 @@ section[id] { scroll-margin-top: var(--site-header-height); }
 }
 .role-card { font-size: clamp(.88rem, 1.15vw, 1.05rem); }
 .hero-roles { gap: 10px; }
+
+/* --- hero v2: stats 2x2 + CTA bar in left column --- */
+.hero-left { display: flex; flex-direction: column; gap: 18px; width: 100%; max-width: min(560px, 52%); margin-top: auto; }
+.hero-stats { grid-template-columns: 1fr 1fr; gap: 14px; }
+.cta-bar { width: 100%; }
+@media (max-width: 960px) {
+  .hero-left { max-width: none; margin-top: 24px; }
+}
